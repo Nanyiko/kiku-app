@@ -5,7 +5,6 @@ import {
   Pressable,
   Image,
   FlatList,
-  Dimensions,
   ScrollView,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -29,7 +28,6 @@ const defaultTheme = {
 
 export default function FriendProfile() {
   const { token } = useLocalSearchParams();
-  const { width } = Dimensions.get("screen");
 
   const [theme, setTheme] = useState(defaultTheme);
   const [userToken, setUserToken] = useState(null);
@@ -148,6 +146,11 @@ export default function FriendProfile() {
       ) : (
         <View style={styles.bodyContainer}>
           <FlatList
+            style={{
+              flex: 1,
+              width: "100%",
+              minHeight: 0,
+            }}
             ListHeaderComponent={() => {
               const playerArtistNames =
                 player?.item?.artists
@@ -335,7 +338,9 @@ export default function FriendProfile() {
               );
             }}
             contentContainerStyle={{
-              width: width,
+              flexGrow: 1,
+              width: "100%",
+              paddingBottom: 30,
             }}
             refreshing={refreshing}
             onRefresh={() => {
@@ -360,12 +365,16 @@ const styles = StyleSheet.create({
     paddingTop: "10%",
     alignItems: "center",
   },
+  bodyContainer: {
+    flex: 1,
+    width: "100%",
+    minHeight: 0,
+  },
   profilePic: {
     width: 300,
     height: 300,
     borderRadius: 150,
   },
-  bodyContainer: {},
   displayName: {
     fontSize: 40,
     fontWeight: "bold",
