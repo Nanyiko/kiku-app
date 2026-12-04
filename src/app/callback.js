@@ -1,14 +1,7 @@
-import { router, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
+import * as WebBrowser from "expo-web-browser";
+
+WebBrowser.maybeCompleteAuthSession();
 
 export default function Callback() {
-  const { code, error } = useLocalSearchParams();
-
-  useEffect(() => {
-    if (code) {
-      router.replace("/");
-    }
-  }, [code]);
-
   return null;
 }

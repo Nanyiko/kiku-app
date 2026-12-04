@@ -4,6 +4,7 @@ import * as AuthSession from "expo-auth-session";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import * as WebBrowser from "expo-web-browser";
 
 const CLIENT_ID = "6c623457efa94755aae18971b7ee0afb";
 
@@ -11,6 +12,8 @@ const discovery = {
   authorizationEndpoint: "https://accounts.spotify.com/authorize",
   tokenEndpoint: "https://accounts.spotify.com/api/token",
 };
+
+WebBrowser.maybeCompleteAuthSession();
 
 export default function Index() {
   useEffect(() => {
