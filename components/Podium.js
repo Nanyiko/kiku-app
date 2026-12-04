@@ -1,22 +1,34 @@
-import { View, Text, StyleSheet, Image, FlatList } from "react-native";
+import { View, Text, Image, FlatList } from "react-native";
 
 export default function Podium({ data, theme, type }) {
-  const { primary, secondary, tertiary, text } = theme;
+  const { secondary, text } = theme;
 
   return (
     <FlatList
       data={data}
-      renderItem={({ item }) => {
+      horizontal
+      nestedScrollEnabled
+      scrollEnabled
+      style={{
+        width: "100%",
+        flexGrow: 0,
+      }}
+      contentContainerStyle={{
+        paddingHorizontal: 10,
+        alignItems: "flex-start",
+      }}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item, index }) => {
         const artistNames =
-          type == "track"
+          type === "track"
             ? (item?.artists
                 ?.map((artist) => artist?.name)
                 .filter(Boolean)
                 .join(", ") ?? "Unknown artist")
             : null;
+
         return (
           <View
-            key={item?.id}
             style={{
               width: 100,
               margin: 10,
@@ -40,15 +52,16 @@ export default function Podium({ data, theme, type }) {
               }}
             >
               <Text style={{ color: text, fontWeight: "bold" }}>
-                {data.indexOf(item) + 1}
+                {index + 1}
               </Text>
             </View>
+
             <Image
               source={{
                 uri:
-                  type == "artist"
-                    ? item?.images[0]?.url
-                    : item?.album?.images[0]?.url,
+                  type === "artist"
+                    ? item?.images?.[0]?.url
+                    : item?.album?.images?.[0]?.url,
               }}
               style={{
                 width: 100,
@@ -58,6 +71,7 @@ export default function Podium({ data, theme, type }) {
                 borderRadius: 20,
               }}
             />
+
             <Text
               style={{
                 color: text,
@@ -67,9 +81,14 @@ export default function Podium({ data, theme, type }) {
             >
               {item?.name}
             </Text>
-            {type == "track" && (
+
+            {type === "track" && (
               <Text
-                style={{ fontWeight: "300", textAlign: "center", color: text }}
+                style={{
+                  fontWeight: "300",
+                  textAlign: "center",
+                  color: text,
+                }}
               >
                 {artistNames}
               </Text>
@@ -77,12 +96,8 @@ export default function Podium({ data, theme, type }) {
           </View>
         );
       }}
-      horizontal
       showsHorizontalScrollIndicator={false}
-      showsVerticalScrollIndicator={false}
-      ListEmptyComponent={() => {
-        return <Text>Wow</Text>;
-      }}
+      ListEmptyComponent={() => <Text style={{ color: text }}>Wow</Text>}
     />
   );
 }
