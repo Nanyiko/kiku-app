@@ -249,6 +249,7 @@ export default function Recents() {
               justifyContent: "center",
               alignItems: "center",
               zIndex: 3000,
+              width: "90%",
             }}
           >
             <SegmentedControl

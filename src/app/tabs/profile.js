@@ -122,7 +122,9 @@ export default function Profile() {
         <Text style={{ color: text }}>Loading...</Text>
       ) : (
         <ScrollView
-          contentContainerStyle={styles.container}
+          style={{ flex: 1, width: "100%" }}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -130,7 +132,6 @@ export default function Profile() {
                 setRefreshing(true);
                 setLoading(true);
                 getPlayer();
-                setRefreshing(false);
               }}
             />
           }
@@ -225,7 +226,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  },
+  scrollContent: {
+    alignItems: "center",
     gap: 20,
+    paddingVertical: 25,
   },
   profilePic: {
     width: 300,

@@ -36,6 +36,7 @@ export default function SegmentedControl({ items, theme, handleClick, size }) {
                 color: text,
                 fontSize: fontSizes[size],
                 fontWeight: "bold",
+                textAlign: "center",
               },
             ]}
           >
