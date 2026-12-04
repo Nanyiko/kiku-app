@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Platform,
 } from "react-native";
 import Track from "../../../components/Track";
 import fetchData from "../../../context/fetchData";
@@ -234,7 +235,13 @@ export default function Recents() {
           <Text style={[{ color: text }]}>Loading...</Text>
         </View>
       ) : (
-        <View style={{ alignItems: "center" }}>
+        <View
+          style={{
+            flex: 1,
+            width: "100%",
+            alignItems: "center",
+          }}
+        >
           <View
             style={{
               position: "absolute",
@@ -257,46 +264,56 @@ export default function Recents() {
             />
           </View>
           <FlatList
+            ref={listRef}
+            style={{
+              flex: 1,
+              width: "100%",
+            }}
+            contentContainerStyle={{
+              flexGrow: 1,
+            }}
             data={screen === "personal" ? recents : sharedFeed}
             renderItem={({ item }) => (
               <Track song={item} theme={theme} screen={screen} />
             )}
             keyExtractor={(item) => item?.played_at}
             horizontal={false}
-            pagingEnabled
+            pagingEnabled={Platform.OS !== "web"}
             showsVerticalScrollIndicator={false}
-            snapToInterval={height}
+            snapToInterval={Platform.OS === "web" ? undefined : height}
             snapToAlignment="start"
-            decelerationRate="fast"
-            disableIntervalMomentum
-            ref={listRef}
+            decelerationRate={Platform.OS === "web" ? "normal" : "fast"}
+            disableIntervalMomentum={Platform.OS !== "web"}
             refreshing={refreshing}
-            onRefresh={() => {
+            onRefresh={async () => {
               setRefreshing(true);
-              if (screen === "personal") {
-                refreshData();
-              } else if (screen === "shared") {
-                loadSharedFeed();
+
+              try {
+                if (screen === "personal") {
+                  await refreshData();
+                } else {
+                  await loadSharedFeed();
+                }
+
+                listRef.current?.scrollToOffset({
+                  offset: 0,
+                  animated: true,
+                });
+              } finally {
+                setRefreshing(false);
               }
-              listRef?.current?.scrollToIndex({
-                index: 0,
-                animated: true,
-              });
-              setRefreshing(false);
             }}
-            ListEmptyComponent={() => {
-              return (
-                <View
-                  style={{
-                    flex: 1,
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <Text style={{ color: text }}>No recent activity</Text>
-                </View>
-              );
-            }}
+            ListEmptyComponent={() => (
+              <View
+                style={{
+                  flex: 1,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Text style={{ color: text }}>No recent activity</Text>
+              </View>
+            )}
           />
           <Pressable
             style={[style.scrollToTopButton, { backgroundColor: secondary }]}
